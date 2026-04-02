@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Home Cloud Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 Home Cloud Storage</h1>
+            <button onclick="loadFiles(currentPath)" class="refresh-btn">🔄 Refresh</button>
+        </header>
+
+        <div class="ribbon">
+            <div class="ribbon-group">
+                <button onclick="createNewFolder()" class="btn btn-secondary">➕ New Folder</button>
+                <label class="btn btn-secondary">
+                    📤 Upload File
+                    <input type="file" id="fileUpload" hidden onchange="handleFileUpload(event)">
+                </label>
+            </div>
+            
+            <div class="ribbon-group divider">
+                <button id="downloadSelectedBtn" onclick="downloadSelected()" class="btn btn-primary" disabled>📥 Download</button>
+                <button id="deleteSelectedBtn" onclick="deleteSelected()" class="btn btn-danger" disabled>🗑️ Delete</button>
+            </div>
+        </div>
+
+        <div id="status">Connecting to router...</div>
+
+        <table id="fileTable">
+            <thead>
+                <tr>
+                    <th style="width: 40px;">
+                        <input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)">
+                    </th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Size (MB)</th>
+                </tr>
+            </thead>
+            <tbody id="fileList">
+                </tbody>
+        </table>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
